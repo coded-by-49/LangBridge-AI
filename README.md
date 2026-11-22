@@ -61,7 +61,7 @@ The two versions use different base models and test sets. Compare each one only 
 - **Optimizer:** AdamW with a cyclical learning rate (2e-5 to 3.3e-4).
 - **Checkpoint:** saved every 167 steps. The released one is from epoch 1.333666 (step 668).
 
-More: [technical report](docs/technical_report.md) · [training](docs/training.md) · [data](docs/data.md) · [engineering log](docs/engineering_log.md)
+More: [technical report](docs/technical_report.md) · [training](docs/training.md) · [testing](docs/testing.md) · [data](docs/data.md) · [engineering log](docs/engineering_log.md)
 
 ## Install
 
@@ -99,7 +99,7 @@ notebooks/                01 LR range test · 02 training runner · 03 evaluatio
 configs/                  training settings (reference copy)
 scripts/                  chart script, data preparation scripts
 results/                  score CSVs, charts, LR range test output
-docs/                     technical report, training, data, engineering log
+docs/                     technical report, training, testing, data, engineering log
 archive/                  LangBridge v1 code and notes
 ```
 

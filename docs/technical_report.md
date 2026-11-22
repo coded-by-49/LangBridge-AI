@@ -98,6 +98,7 @@ The model is evaluated and saved every 167 steps (about three times per epoch). 
 - **Data:** the test split, 1,693 sentences. Both models were run on the same sentences.
 - **Decoding:** beam size 4, up to 256 new tokens, `no_repeat_ngram_size=3`, target language forced as the first token. Base model loaded in 4-bit on a T4.
 - **Notebooks:** `notebooks/03_evaluation.ipynb` generates the translations. `notebooks/04_evaluation_africomet.ipynb` scores them.
+- **Full details:** [testing.md](testing.md).
 
 ## 7. Results
 
