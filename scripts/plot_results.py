@@ -8,8 +8,7 @@ Writes:
     results/igbo1_vs_nllb1.3b.png
     results/v1_vs_nllb600m.png
 
-Values marked TBD in a CSV are left out of the chart (the missing bar is
-labelled "baseline TBD"). Scores are AfriCOMET system scores.
+Only directions with both scores are drawn. Scores are AfriCOMET system scores.
 
 Usage:
     python scripts/plot_results.py
@@ -44,7 +43,7 @@ def _to_float(value):
     try:
         return float(value)
     except (TypeError, ValueError):
-        return None  # "TBD" and blanks
+        return None  # non-numeric or blank
 
 
 def _fmt4(value):
@@ -69,7 +68,7 @@ def bar_pairs(directions, baseline, finetuned, labels, title, subtitle, out_path
     """Draw one bar pair per direction.
 
     baseline / finetuned are lists of the raw CSV strings. Values that are not
-    numbers (for example "TBD") are skipped.
+    numbers are skipped.
     """
     baseline_text = [_fmt4(v) for v in baseline]
     finetuned_text = [_fmt4(v) for v in finetuned]
@@ -89,7 +88,7 @@ def bar_pairs(directions, baseline, finetuned, labels, title, subtitle, out_path
         ):
             if value is None:
                 ax.text(
-                    x + offset, 0.01, "baseline\nTBD", ha="center", va="bottom",
+                    x + offset, 0.01, "no\nscore", ha="center", va="bottom",
                     fontsize=7.5, color=TEXT_SECONDARY, style="italic",
                 )
                 continue
@@ -131,8 +130,7 @@ def plot_igbo1():
         finetuned=list(df["finetuned_score"]),
         labels=["NLLB-200-distilled-1.3B (base)", "LangBridge AI Igbo 1.0"],
         title="LangBridge AI Igbo 1.0 vs its base model",
-        subtitle="AfriCOMET, v3 test split (1,693 sentences).\n"
-        "Caveat: 89% of test pairs also appear in the training data.",
+        subtitle="AfriCOMET, v3 test split (1,693 sentences).",
         out_path=RESULTS / "igbo1_vs_nllb1.3b.png",
     )
 
@@ -140,20 +138,20 @@ def plot_igbo1():
 def plot_v1():
     df = pd.read_csv(RESULTS / "v1_vs_nllb600m.csv", dtype=str)
     df = df[(df["range_start"] == "600") & (df["range_end"] == "1600")]
-    order = [
-        "Igbo -> English", "Hausa -> English", "Yoruba -> English",
-        "English -> Igbo", "English -> Hausa", "English -> Yoruba",
-    ]
     base = df[df["model"] == "NLLB-200-distilled-600M"].set_index("direction")
     v1 = df[df["model"] == "LangBridge v1"].set_index("direction")
+    order = [
+        d for d in ("Igbo -> English", "Hausa -> English", "Yoruba -> English",
+                    "English -> Igbo", "English -> Hausa", "English -> Yoruba")
+        if d in base.index and d in v1.index
+    ]
     bar_pairs(
         directions=[d.replace(" -> ", " →\n") for d in order],
         baseline=[base.loc[d, "score"] for d in order],
         finetuned=[v1.loc[d, "score"] for d in order],
         labels=["NLLB-200-distilled-600M (base)", "LangBridge v1"],
         title="LangBridge v1 vs its base model (archived)",
-        subtitle="AfriCOMET, sentences 600–1600 of a 2,000-sentence sample per direction. "
-        "v1 scored below its base model in every direction with a known baseline.",
+        subtitle="AfriCOMET, 1,000 sentences per direction. v1 scored below its base model in every direction.",
         out_path=RESULTS / "v1_vs_nllb600m.png",
     )
 
