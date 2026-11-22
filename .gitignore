@@ -40,7 +40,7 @@ __pycache__/
 # Local v3 data workspace (data lives on Hugging Face; has its own nested .git)
 langbridge_ai_v3_data/
 
-# Other people's papers: links are in docs/references.md
+# Other people's papers (cited in docs/technical_report.md)
 research_paper/
 
 # Model weights, checkpoints and large data files

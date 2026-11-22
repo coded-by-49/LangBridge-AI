@@ -2,7 +2,6 @@
 #
 # Copied by hand from src/langbridge/train.py. The training script does NOT
 # read this file; if the two ever differ, train.py is what was run.
-# Notes marked "guess" are not documented in the code or notebooks.
 
 model:
   base_model: facebook/nllb-200-distilled-1.3B
@@ -41,7 +40,7 @@ training:                           # Seq2SeqTrainingArguments
   gradient_accumulation_steps: 4
   effective_batch_size: 24          # 3 x 4 x 2 GPUs
   num_train_epochs: 9.4             # upper bound; early stopping can end sooner
-  total_planned_steps: 4710         # printed by the trainer: 0/4710
+  total_planned_steps: 4710         # 9.4 epochs x ~501 steps
   eval_strategy: steps
   eval_steps: 167
   save_strategy: steps
@@ -76,5 +75,5 @@ scheduler:
 
 released_checkpoint:
   epoch: 1.333666
-  global_step: 668                  # derived: 4th eval/save point (4 x 167); see docs/training.md
+  global_step: 668                  # 4th eval/save point (4 x 167)
   selection: lowest eval_loss (load_best_model_at_end)
