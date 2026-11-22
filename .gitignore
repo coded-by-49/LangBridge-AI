@@ -61,3 +61,6 @@ wandb/
 
 # Local working notes that are not part of the repo
 TASK*.md
+
+# Private audit notes (never commit)
+private/
